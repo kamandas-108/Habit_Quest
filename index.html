@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HabitQuest — Complete Quests. Build Habits. Level Up Your Life.</title>
+<meta name="description" content="HabitQuest turns your daily tasks into quests with XP, streaks, focus timers and an AI habit coach.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090a1c;--panel:rgba(22,24,56,.62);--line:rgba(160,150,255,.18);--tx:#eceaff;--mu:#9a9bc6;--vi:#7c5cff;--go:#ffc83d;--mi:#3df5b0;--co:#ff5d7a}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;line-height:1.1}
+#bg{position:fixed;inset:0;z-index:0;width:100%;height:100%}
+main,header,footer{position:relative;z-index:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:8px;padding:12px 4vw;background:rgba(9,10,28,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:1.3rem;margin-right:auto;color:var(--tx);text-decoration:none}.logo b{color:var(--go)}
+nav a.l{color:var(--mu);text-decoration:none;padding:6px 12px;border-radius:99px;font-weight:500;font-size:.95rem;transition:.2s}
+nav a.l:hover,nav a.l.on{color:var(--tx);background:rgba(124,92,255,.22)}
+.btn{border:0;cursor:pointer;font:700 .95rem 'DM Sans';padding:11px 22px;border-radius:12px;color:#fff;background:linear-gradient(135deg,var(--vi),#b25cff);box-shadow:0 8px 28px -8px var(--vi);transition:.2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}.btn.g{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--tx)}
+.btn.sm{padding:7px 14px;font-size:.85rem}.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--mi);outline-offset:2px}
+#burger{display:none;background:none;border:0;color:var(--tx);font-size:1.6rem}
+section{min-height:100vh;padding:110px 6vw 70px;display:flex;flex-direction:column;justify-content:center}
+.hero{align-items:flex-start}.hero h1{font-size:clamp(2.6rem,7.5vw,6rem);max-width:12ch;letter-spacing:-.03em}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--go),var(--co),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:46ch;color:var(--mu);margin:22px 0 30px;font-size:1.15rem}.row{display:flex;gap:14px;flex-wrap:wrap}
+.xpbar{height:10px;border-radius:9px;background:rgba(255,255,255,.09);overflow:hidden}.xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--go),var(--co));transition:width .8s cubic-bezier(.2,.9,.3,1)}
+h2{font-size:clamp(2rem,4.5vw,3.4rem);margin-bottom:12px}.sub{color:var(--mu);max-width:56ch;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;perspective:1000px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;backdrop-filter:blur(12px);transition:transform .15s,border-color .3s;transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:rgba(124,92,255,.7)}.card .ic{font-size:2.3rem;transform:translateZ(40px);display:inline-block}.card h3{margin:10px 0 6px;transform:translateZ(25px)}.card p{color:var(--mu);font-size:.95rem}
+.rv{opacity:0;transform:translateY(60px) rotateX(14deg);transition:1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}
+.stat{padding:16px 20px}.stat b{font:700 2rem 'Space Grotesk';display:block}.stat small{color:var(--mu)}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+input,select,textarea{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:11px 14px;font:inherit;width:100%}
+.inl{display:flex;gap:8px;margin-bottom:14px}.inl input{flex:1}.inl select{width:auto}
+.mic{width:44px;flex:none;padding:0;font-size:1.1rem}.mic.rec{background:var(--co);animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(255,93,122,.0)}}
+.quest{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:rgba(255,255,255,.03)}
+.quest.done{opacity:.5;text-decoration:line-through}.quest span.t{flex:1}.tag{font-size:.75rem;padding:2px 10px;border-radius:99px;background:rgba(255,200,61,.15);color:var(--go)}
+.x{background:none;border:0;color:var(--mu);cursor:pointer;font-size:1.1rem}
+.timer{text-align:center}.ring{width:230px;height:230px;margin:10px auto;position:relative}.ring svg{transform:rotate(-90deg)}.ring .tm{position:absolute;inset:0;display:grid;place-items:center;font:700 3.2rem 'Space Grotesk'}
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:10px}.tabs .btn.on{background:linear-gradient(135deg,var(--vi),#b25cff);border-color:transparent}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}.b{text-align:center;padding:16px 8px;border-radius:16px;border:1px dashed var(--line);filter:grayscale(1);opacity:.45;font-size:.85rem}
+.b.on{filter:none;opacity:1;border:1px solid var(--go);background:rgba(255,200,61,.08);box-shadow:0 0 24px -8px var(--go)}.b i{display:block;font-size:2rem;font-style:normal}
+.chat{min-height:160px;max-height:340px;overflow:auto;white-space:pre-wrap;padding:16px;border-radius:14px;background:rgba(0,0,0,.25);margin-bottom:12px;color:#d8d6ff}
+.lock{text-align:center;padding:40px 20px}.lock p{color:var(--mu);margin:8px 0 18px}
+#modal{position:fixed;inset:0;z-index:50;background:rgba(5,5,16,.7);backdrop-filter:blur(8px);display:none;place-items:center;padding:20px}#modal.show{display:grid}
+#modal .card{width:min(400px,100%);transform:none}#modal input{margin-bottom:10px}.err{color:var(--co);font-size:.9rem;min-height:1.3em;margin-bottom:6px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,100px);z-index:60;background:#1b1d44;border:1px solid var(--go);padding:12px 22px;border-radius:14px;transition:.4s}#toast.show{transform:translate(-50%,0)}
+footer{text-align:center;padding:40px 20px;color:var(--mu);border-top:1px solid var(--line);background:rgba(9,10,28,.8)}footer b{color:var(--tx)}
+@media(max-width:820px){#burger{display:block}nav .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#0d0e28;padding:12px}nav .links.open{display:flex}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav>
+ <a class="logo" href="#home">⚔️ Habit<b>Quest</b></a>
+ <button id="burger" aria-label="Menu">☰</button>
+ <div class="links" id="links" style="display:contents">
+  <a class="l" href="#home">Home</a><a class="l" href="#features">Features</a><a class="l" href="#dashboard">Dashboard</a><a class="l" href="#focus">Focus</a><a class="l" href="#coach">AI Coach</a><a class="l" href="#about">About</a>
+ </div>
+ <button class="btn sm" id="authBtn">Log in</button>
+</nav>
+
+<main>
+<section id="home" class="hero">
+ <h1>Complete Quests. <span>Build Habits.</span> <span>Level Up Your Life.</span></h1>
+ <p>Turn procrastination into progress. Add today’s tasks as quests, earn XP, protect your streak and let an AI coach plan your next move.</p>
+ <div class="row"><button class="btn" id="startBtn">Start your first quest</button><a class="btn g" href="#features" style="text-decoration:none">See how it works</a></div>
+ <div style="width:min(420px,100%);margin-top:44px"><small style="color:var(--mu)">Level 1 · Scroll to power up</small><div class="xpbar"><i id="heroXp"></i></div></div>
+</section>
+
+<section id="features">
+ <h2 class="rv">Four ways to beat procrastination</h2><p class="sub rv">Everything you need to show up every day, and enjoy it.</p>
+ <div class="grid">
+  <div class="card rv tilt"><span class="ic">🗡️</span><h3>Daily Quests</h3><p>Write a task, pick easy, medium or hard, and earn 10, 20 or 40 XP when you finish it.</p></div>
+  <div class="card rv tilt"><span class="ic">🧠</span><h3>AI Habit Coach</h3><p>Powered by Google Gemini. It reads your progress and suggests a routine and achievable goals.</p></div>
+  <div class="card rv tilt"><span class="ic">⏱️</span><h3>Focus Mode</h3><p>A Pomodoro timer with work and break sessions. Finish a session for 15 bonus XP.</p></div>
+  <div class="card rv tilt"><span class="ic">🔥</span><h3>Streaks & Badges</h3><p>Come back daily to grow your streak and unlock achievements as you level up.</p></div>
+ </div>
+</section>
+
+<section id="dashboard">
+ <h2 class="rv">Your quest board</h2><p class="sub rv">Add a quest by typing or by voice, then complete it to earn XP.</p>
+ <div id="dashLock" class="card lock"><h3>Log in to open your board</h3><p>Your quests, XP and streak are saved to your account.</p><button class="btn" onclick="openAuth()">Log in or sign up</button></div>
+ <div id="dash" style="display:none">
+  <div class="stats">
+   <div class="card stat"><b id="sLvl">1</b><small>Level</small></div><div class="card stat"><b id="sXp">0</b><small>Total XP</small></div>
+   <div class="card stat"><b id="sStreak">0🔥</b><small>Day streak</small></div><div class="card stat"><b id="sDone">0</b><small>Quests done</small></div>
+  </div>
+  <div class="card" style="margin-bottom:20px"><small id="lvlTxt" style="color:var(--mu)"></small><div class="xpbar" style="margin-top:6px"><i id="xpFill"></i></div></div>
+  <div class="two">
+   <div class="card" style="transform:none">
+    <div class="inl"><input id="qTitle" placeholder="e.g. Finish chapter 4 notes" maxlength="140"><button class="btn mic" id="qMic" title="Speak your quest" aria-label="Voice input">🎤</button></div>
+    <div class="inl"><select id="qDiff"><option value="easy">Easy · 10 XP</option><option value="medium">Medium · 20 XP</option><option value="hard">Hard · 40 XP</option></select><button class="btn" id="qAdd" style="flex:1">Add quest</button></div>
+    <div id="qList"></div>
+   </div>
+   <div class="card" style="transform:none"><h3 style="margin-bottom:14px">Achievements</h3><div class="ach" id="ach"></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="focus">
+ <h2 class="rv">Focus mode</h2><p class="sub rv">Work in short sprints. Finish a focus session to earn bonus XP.</p>
+ <div class="card timer rv" style="max-width:440px;margin:0 auto;width:100%;transform:none">
+  <div class="tabs"><button class="btn sm g on" data-m="25">Focus 25</button><button class="btn sm g" data-m="5">Break 5</button><button class="btn sm g" data-m="15">Long 15</button></div>
+  <div class="ring"><svg width="230" height="230"><circle cx="115" cy="115" r="104" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="10"/><circle id="arc" cx="115" cy="115" r="104" fill="none" stroke="url(#gr)" stroke-width="10" stroke-linecap="round" stroke-dasharray="653.5" stroke-dashoffset="0"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#ffc83d"/><stop offset="1" stop-color="#ff5d7a"/></linearGradient></defs></svg><div class="tm" id="tm">25:00</div></div>
+  <div class="row" style="justify-content:center"><button class="btn" id="tGo">Start</button><button class="btn g" id="tReset">Reset</button></div>
+ </div>
+</section>
+
+<section id="coach">
+ <h2 class="rv">AI Habit Coach</h2><p class="sub rv">Ask for a routine, or just say what’s holding you back.</p>
+ <div class="card rv" style="max-width:720px;width:100%;transform:none">
+  <div class="chat" id="chat">Quest Master is ready. Tap “Coach me” for a plan based on your progress.</div>
+  <div class="inl"><input id="cMsg" placeholder="I keep putting off studying maths…"><button class="btn mic" id="cMic" aria-label="Voice input">🎤</button></div>
+  <button class="btn" id="cGo">Coach me</button>
+ </div>
+</section>
+
+<section id="about">
+ <h2 class="rv">About HabitQuest</h2>
+ <p class="sub rv">Most to-do lists feel like homework. HabitQuest makes the same tasks feel like a game: every finished task gives XP, every day you show up grows your streak, and an AI coach turns your history into small, doable goals. It’s built for students who want to stop procrastinating.</p>
+ <div class="grid"><div class="card rv tilt"><h3>Gamified</h3><p>XP, levels, streaks and badges keep you coming back.</p></div><div class="card rv tilt"><h3>Personal</h3><p>Gemini looks at your quests and tailors each suggestion.</p></div><div class="card rv tilt"><h3>Hands-free</h3><p>Speak a quest or a question with built-in voice to text.</p></div></div>
+</section>
+</main>
+
+<footer><p>Developed and deployed by <b>Kaman Das</b> ©2026</p><p>Made with Love ❤️</p></footer>
+
+<div id="modal"><div class="card">
+ <h3 id="mTitle" style="margin-bottom:14px">Log in</h3>
+ <input id="aName" placeholder="Your name" style="display:none" autocomplete="name"><input id="aEmail" type="email" placeholder="Email" autocomplete="email"><input id="aPw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
+ <div class="err" id="aErr"></div>
+ <div class="row"><button class="btn" id="aGo">Log in</button><button class="btn g" id="aSwap">Create account</button><button class="btn g" id="aX">Close</button></div>
+</div></div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let token=localStorage.getItem('hq_token'),user=null,signup=false;
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2800)}
+async function api(p,o={}){const r=await fetch('/api'+p,{...o,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:o.body?JSON.stringify(o.body):undefined});
+ let d={};try{d=await r.json()}catch(e){}if(r.status===401&&token){logout(true)}if(!r.ok)throw new Error(d.error||'Something went wrong.');return d}
+
+/* ---------- auth ---------- */
+function openAuth(){$('#modal').classList.add('show');$('#aErr').textContent='';$('#aEmail').focus()}
+function setMode(s){signup=s;$('#mTitle').textContent=s?'Create account':'Log in';$('#aName').style.display=s?'block':'none';$('#aGo').textContent=s?'Sign up':'Log in';$('#aSwap').textContent=s?'I have an account':'Create account'}
+$('#aSwap').onclick=()=>setMode(!signup);$('#aX').onclick=()=>$('#modal').classList.remove('show');
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')};
+$('#aGo').onclick=async()=>{try{$('#aErr').textContent='';
+ const d=await api(signup?'/register':'/login',{method:'POST',body:{name:$('#aName').value,email:$('#aEmail').value,password:$('#aPw').value}});
+ token=d.token;localStorage.setItem('hq_token',token);user=d.user;$('#modal').classList.remove('show');toast('Welcome, '+user.name+'!');render();loadQuests()}catch(e){$('#aErr').textContent=e.message}};
+function logout(silent){token=null;user=null;localStorage.removeItem('hq_token');render();if(!silent)toast('Logged out')}
+$('#authBtn').onclick=()=>user?logout():openAuth();
+$('#startBtn').onclick=()=>{user?location.hash='#dashboard':openAuth()};
+
+/* ---------- dashboard ---------- */
+const BADGES=[['🌱','First quest',u=>u.completed>=1],['⚔️','5 quests',u=>u.completed>=5],['🏆','25 quests',u=>u.completed>=25],['🔥','3-day streak',u=>u.best_streak>=3],['🌋','7-day streak',u=>u.best_streak>=7],['🎯','Focus x3',u=>u.focus_count>=3],['⭐','Level 5',u=>u.level>=5],['👑','Level 10',u=>u.level>=10]];
+function render(){const on=!!user;$('#authBtn').textContent=on?'Log out':'Log in';$('#dashLock').style.display=on?'none':'block';$('#dash').style.display=on?'block':'none';
+ if(!on)return;$('#sLvl').textContent=user.level;$('#sXp').textContent=user.xp;$('#sStreak').textContent=user.streak+'🔥';$('#sDone').textContent=user.completed;
+ $('#xpFill').style.width=user.level_xp+'%';$('#lvlTxt').textContent=`Level ${user.level} · ${user.level_xp}/100 XP to level ${user.level+1}`;
+ $('#ach').innerHTML=BADGES.map(b=>`<div class="b ${b[2](user)?'on':''}"><i>${b[0]}</i>${b[1]}</div>`).join('')}
+async function loadQuests(){if(!token)return;try{const d=await api('/quests');
+ $('#qList').innerHTML=d.quests.length?d.quests.map(q=>`<div class="quest ${q.done?'done':''}"><input type="checkbox" style="width:20px" ${q.done?'checked disabled':''} onchange="finish(${q.id})" aria-label="Complete quest"><span class="t">${esc(q.title)}</span><span class="tag">${q.xp} XP</span><button class="x" onclick="del(${q.id})" aria-label="Delete">✕</button></div>`).join(''):'<p style="color:var(--mu)">No quests yet. Add your first one above.</p>'}catch(e){toast(e.message)}}
+async function boot(){if(!token){render();return}try{user=(await api('/me')).user}catch(e){}render();loadQuests()}
+$('#qAdd').onclick=async()=>{const t=$('#qTitle').value.trim();if(!t)return toast('Give your quest a title.');
+ try{await api('/quests',{method:'POST',body:{title:t,difficulty:$('#qDiff').value}});$('#qTitle').value='';loadQuests()}catch(e){toast(e.message)}};
+$('#qTitle').onkeydown=e=>{if(e.key==='Enter')$('#qAdd').click()};
+async function finish(id){try{const d=await api(`/quests/${id}/complete`,{method:'POST'});const lv=user.level;user=d.user;render();loadQuests();toast(`+${d.gained} XP!`+(user.level>lv?` Level up! You're level ${user.level} 🎉`:''))}catch(e){toast(e.message);loadQuests()}}
+async function del(id){await api('/quests/'+id,{method:'DELETE'});loadQuests()}
+
+/* ---------- focus ---------- */
+let mode=25,left=1500,run=null;const arc=$('#arc');
+function draw(){const m=String(Math.floor(left/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');$('#tm').textContent=m+':'+s;arc.style.strokeDashoffset=653.5*(1-left/(mode*60));document.title=run?`${m}:${s} · HabitQuest`:'HabitQuest — Complete Quests. Build Habits. Level Up Your Life.'}
+function stop(){clearInterval(run);run=null;$('#tGo').textContent='Start'}
+$$('.tabs .btn').forEach(b=>b.onclick=()=>{$$('.tabs .btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=+b.dataset.m;left=mode*60;stop();draw()});
+$('#tReset').onclick=()=>{stop();left=mode*60;draw()};
+$('#tGo').onclick=()=>{if(run)return stop();$('#tGo').textContent='Pause';run=setInterval(async()=>{left--;draw();if(left<=0){stop();beep();
+  if(mode===25){if(token){try{const d=await api('/focus/complete',{method:'POST'});user=d.user;render();toast(`Focus complete! +${d.gained} XP 🎯`)}catch(e){toast(e.message)}}else toast('Focus complete! Log in to earn XP.')}else toast('Break over. Ready for another quest?');left=mode*60;draw()}},1000)};
+function beep(){try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=660;o.start();o.stop(a.currentTime+.4)}catch(e){}}
+draw();
+
+/* ---------- AI coach ---------- */
+$('#cGo').onclick=async()=>{if(!token){openAuth();return}const c=$('#chat');c.textContent='Quest Master is thinking…';$('#cGo').disabled=true;
+ try{const d=await api('/coach',{method:'POST',body:{message:$('#cMsg').value}});c.textContent=d.reply}catch(e){c.textContent=e.message}$('#cGo').disabled=false};
+
+/* ---------- voice to text ---------- */
+function voice(btn,input){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ btn.onclick=()=>{if(!SR)return toast('Voice input needs Chrome, Edge or Safari.');const r=new SR();r.lang='en-US';r.interimResults=false;
+  r.onstart=()=>btn.classList.add('rec');r.onend=()=>btn.classList.remove('rec');r.onerror=e=>toast('Mic error: '+e.error);
+  r.onresult=e=>{input.value=(input.value+' '+e.results[0][0].transcript).trim()};r.start()}}
+voice($('#qMic'),$('#qTitle'));voice($('#cMic'),$('#cMsg'));
+
+/* ---------- nav, reveal, tilt ---------- */
+$('#burger').onclick=()=>{const l=$('#links');l.style.display=l.style.display==='contents'?'flex':'contents';l.classList.toggle('open')};
+$$('nav a.l').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=820){$('#links').style.display='contents';$('#links').classList.remove('open')}}));
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});$$('.rv').forEach(e=>io.observe(e));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav a.l').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{threshold:.5});$$('section').forEach(s=>so.observe(s));
+$$('.tilt').forEach(c=>{c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg) scale(1.03)`};c.onmouseleave=()=>c.style.transform=''});
+
+/* ---------- 3D scene (Three.js) ---------- */
+(function(){if(!window.THREE)return;const cv=$('#bg'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,1,.1,200);C.position.z=14;
+ S.add(new THREE.AmbientLight(0x6655ff,.6));const L=new THREE.PointLight(0xffc83d,2,60);L.position.set(6,6,8);S.add(L);const L2=new THREE.PointLight(0xff5d7a,1.4,60);L2.position.set(-8,-4,6);S.add(L2);
+ const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(3.2,0),new THREE.MeshStandardMaterial({color:0x7c5cff,metalness:.7,roughness:.2,flatShading:true}));crystal.position.set(4.5,0,0);S.add(crystal);
+ const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(4.6,1),new THREE.MeshBasicMaterial({color:0x3df5b0,wireframe:true,transparent:true,opacity:.18}));wire.position.copy(crystal.position);S.add(wire);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(5.6,.05,12,120),new THREE.MeshBasicMaterial({color:0xffc83d}));ring.position.copy(crystal.position);ring.rotation.x=1.2;S.add(ring);
+ const shards=[];for(let i=0;i<26;i++){const m=new THREE.Mesh(new THREE.TetrahedronGeometry(.25+Math.random()*.4),new THREE.MeshStandardMaterial({color:[0xffc83d,0xff5d7a,0x3df5b0,0x7c5cff][i%4],flatShading:true}));
+  m.position.set((Math.random()-.5)*34,(Math.random()-.5)*60,(Math.random()-.5)*16-2);m.userData.s=Math.random()*.02+.005;S.add(m);shards.push(m)}
+ const pg=new THREE.BufferGeometry(),pa=new Float32Array(900);for(let i=0;i<900;i++)pa[i]=(Math.random()-.5)*60;pg.setAttribute('position',new THREE.BufferAttribute(pa,3));
+ S.add(new THREE.Points(pg,new THREE.PointsMaterial({size:.06,color:0xb9b0ff})));
+ let mx=0,my=0,sy=0;addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ function size(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();const m=innerWidth<820;crystal.position.x=m?0:4.5;crystal.position.y=m?2.5:0;wire.position.copy(crystal.position);ring.position.copy(crystal.position)}size();addEventListener('resize',size);
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ (function loop(t){requestAnimationFrame(loop);const p=scrollY/Math.max(1,document.body.scrollHeight-innerHeight);sy+=(p-sy)*.06;
+  crystal.rotation.set(t*.0004+sy*8,t*.0006+sy*6,0);wire.rotation.set(-t*.0002,t*.0003+sy*5,0);ring.rotation.z=t*.0005+sy*10;
+  const sc=1+Math.sin(sy*Math.PI)*.5;crystal.scale.setScalar(sc);wire.scale.setScalar(sc);ring.scale.setScalar(sc);
+  C.position.y=-sy*26+(-my*1.5);C.position.x=mx*2;C.position.z=14-Math.sin(sy*Math.PI)*3;C.lookAt(crystal.position.x*.3,-sy*26,0);
+  crystal.position.y=(innerWidth<820?2.5:0)-sy*26;wire.position.y=ring.position.y=crystal.position.y;
+  if(!still)shards.forEach(m=>{m.rotation.x+=m.userData.s;m.rotation.y+=m.userData.s*1.4;m.position.y+=Math.sin(t*.001+m.id)*.004});
+  R.render(S,C)})(0)})();
+addEventListener('scroll',()=>{const p=scrollY/Math.max(1,document.body.scrollHeight-innerHeight);$('#heroXp').style.width=Math.min(100,p*100*1.4)+'%'});
+boot();
+</script>
+</body>
+</html>
